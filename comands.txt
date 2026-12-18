@@ -1,0 +1,1 @@
+tree /F : tree /F in PowerShell prints a visual ASCII diagram of the current folder's entire hierarchy, including every subfolder and individual file.
