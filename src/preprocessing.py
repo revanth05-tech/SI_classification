@@ -24,7 +24,7 @@ for folder in DATASET_ROOT.iterdir():
             if file.is_file():
                 image_paths.append((file,label))
 # print(image_paths[:5])
-print(len(image_paths))
+# print(len(image_paths))
 
 for file, label in image_paths:
     try:
@@ -37,3 +37,11 @@ for file, label in image_paths:
 
     except Exception as e:
         print(f"Error processing {file}: {e}")
+
+print("Total image paths: ",len(image_paths))
+print("Processed images: ",len(images))
+print("Total label: ",len(labels))
+
+print("First images dimensions: ",images[0].size)
+print("First image mode: ",images[0].mode)
+print("First image label: ",labels[0])
