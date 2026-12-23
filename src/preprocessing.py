@@ -2,6 +2,7 @@ from pathlib import Path
 from PIL import Image
 import numpy as np
 from sklearn.model_selection import train_test_split
+import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATASET_ROOT = PROJECT_ROOT/"dataset"/"raw"/"data"
@@ -35,7 +36,7 @@ for file, label in image_paths:
             img = img.resize((224, 224))
             
             img_array = np.array(img)
-            normalized_img = img_array/255.0
+            normalized_img = img_array/ np.float32(255.0)
             
             images.append(normalized_img)
             labels.append(label)
@@ -96,11 +97,35 @@ X_val,X_test,y_val,y_test = train_test_split(
 # print(y_train)
 
 
-for name,dataset in [("Training",y_train),
-                    ("Validation",y_val),
-                    ("Testing",y_test)]:
-    unique_labels,counts = np.unique(dataset,return_counts=True)
+# for name,dataset in [("Training",y_train),
+#                     ("Validation",y_val),
+#                     ("Testing",y_test)]:
+#     unique_labels,counts = np.unique(dataset,return_counts=True)
     
-    print(f"\n{name} Distribution:")
-    print(f"Unique labels:",unique_labels)
-    print("Counts: ",counts)
+#     print(f"\n{name} Distribution:")
+#     print(f"Unique labels:",unique_labels)
+#     print("Counts: ",counts)
+
+# X_train_df = pd.DataFrame(X_train)
+# print(X_train_df.shape)
+
+
+print(np.array(X_train).shape)
+print(np.array(X_val).shape)
+print(np.array(X_test).shape)
+print(np.array(X_train[0]).dtype)
+print("Min : ",np.min(X_train))
+print("Min : ",np.max(X_train))
+print("All Values between 0 and 1: ",np.all((np.array(X_train) >= 0)&(np.array(X_train)<=1)))
+
+
+
+
+
+
+
+
+
+
+
+
