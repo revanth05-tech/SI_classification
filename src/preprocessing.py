@@ -1,3 +1,7 @@
+# This File is Mainly Focused on  :  Dataset Loading,Label encoding,Image preprocessing,Dataset splitting,Validation,RGB conversion,Normalization
+
+
+
 from pathlib import Path
 from PIL import Image
 import numpy as np
@@ -13,14 +17,14 @@ image_paths = []
 images = []
 labels = []
 
-for folder in DATASET_ROOT.iterdir():
+for folder in sorted(DATASET_ROOT.iterdir()):
     if folder.is_dir():
         classes.append(folder.name)
         for index,folder in enumerate(classes):
             classes_with_idx[folder] = index
 
 
-for folder in DATASET_ROOT.iterdir():
+for folder in sorted(DATASET_ROOT.iterdir()):
     if folder.is_dir():
         label = classes_with_idx[folder.name]
         for file in folder.iterdir():
@@ -77,14 +81,14 @@ X_val,X_test,y_val,y_test = train_test_split(
 )
 
 
-# print("Training images:", len(X_train))
-# print("Remaining images:", len(X_temp))
+print("Training images:", len(X_train))
+print("Remaining images:", len(X_temp))
 
-# print("Training labels:", len(y_train))
-# print("Remaining labels:", len(y_temp))
-# print("Training:", len(X_train), len(y_train))
-# print("Validation:", len(X_val), len(y_val))
-# print("Testing:", len(X_test), len(y_test))
+print("Training labels:", len(y_train))
+print("Remaining labels:", len(y_temp))
+print("Training:", len(X_train), len(y_train))
+print("Validation:", len(X_val), len(y_val))
+print("Testing:", len(X_test), len(y_test))
 
 
 

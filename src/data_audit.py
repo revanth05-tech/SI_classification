@@ -1,3 +1,7 @@
+# This File is Mainly Focused on : Dataset path verification,image counting,format inspection,resolution,resolution analysis,colour mode inspection,corrupted image detection,aspect ratio analysis,file size analysis,pixel intensity 
+
+
+
 from pathlib import Path
 from PIL import Image
 import hashlib
