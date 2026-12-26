@@ -1,6 +1,7 @@
 import tensorflow as tf
 from tensorflow.keras import Sequential  # pyright: ignore[reportMissingModuleSource]
 from tensorflow.keras.layers import Dropout
+from tensorflow.keras.layers import RandomFlip,RandomRotation
 from tensorflow.keras.layers import (
     Conv2D,
     MaxPool2D,
@@ -9,9 +10,9 @@ from tensorflow.keras.layers import (
 )
 
 model = Sequential()
-
 model.add(tf.keras.Input(shape=(224, 224, 3)))
-
+model.add(RandomFlip("horizontal_and_vertical"))
+model.add(RandomRotation(0.05))
 model.add(Conv2D(
     filters=32,
     kernel_size=(3, 3),
@@ -58,3 +59,7 @@ model.compile(
 )
 
 model.summary()
+
+
+
+

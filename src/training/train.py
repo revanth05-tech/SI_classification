@@ -43,7 +43,7 @@ early_stopping = EarlyStopping(
 )
 
 model_checkpoint = ModelCheckpoint(
-    filepath=str(MODEL_DIR / "best_model.keras"),
+    filepath=str(MODEL_DIR / "augmented_model.keras"),
     monitor='val_loss',
     save_best_only=True,
     verbose=1

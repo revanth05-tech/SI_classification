@@ -6,9 +6,9 @@ VGG16 and ResNet50 transfer learning.
 ## Project Status
 
 - [x] Git and GitHub initialization
-- [ ] Dataset collection
-- [ ] Exploratory Data Analysis
-- [ ] Image preprocessing
+- [x] Dataset collection
+- [x] Exploratory Data Analysis
+- [x] Image preprocessing
 - [ ] Data augmentation
 - [ ] CNN implementation
 - [ ] VGG16 implementation

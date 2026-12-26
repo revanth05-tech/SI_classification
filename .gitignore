@@ -7,3 +7,4 @@ data/
 results/
 saved_models/
 .env
+*.keras
