@@ -28,10 +28,10 @@ for hashvalues,filenames in image_hashes.items():
     if len(filenames) > 1:
         duplicates.append(filenames)
 
-# print("Total images:", sum(len(files) for files in image_hashes.values()))
-# print("Unique images:", len(image_hashes))
-# print("Duplicate groups:", len(duplicates))
-# print("Duplicate files:", sum(len(files) for files in duplicates))
+print("Total images:", sum(len(files) for files in image_hashes.values()))
+print("Unique images:", len(image_hashes))
+print("Duplicate groups:", len(duplicates))
+print("Duplicate files:", sum(len(files) for files in duplicates))
 # print("Duplicates:", duplicates)
 
 
