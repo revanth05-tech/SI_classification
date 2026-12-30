@@ -10,9 +10,9 @@ import matplotlib.pyplot as plt
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.preprocessing.vgg16_preprocessing import X_test, y_test
+from src.preprocessing.vgg16_clean_preprocessing import X_test, y_test
 
-MODEL_PATH = PROJECT_ROOT / "saved_models" / "vgg16_best.keras"
+MODEL_PATH = PROJECT_ROOT / "saved_models" / "vgg16_clean_best.keras"
 
 model = tf.keras.models.load_model(MODEL_PATH)
 
@@ -67,7 +67,7 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.savefig(
-    RESULTS_DIR / "vgg16_evaluation_confusion_matrix.png",
+    RESULTS_DIR / "vgg16_clean_evaluation_confusion_matrix.png",
     dpi=300,
     bbox_inches="tight"
 )

@@ -4,7 +4,7 @@ from pathlib import Path
 from tensorflow.keras.callbacks import EarlyStopping,ModelCheckpoint
 from src.models.vgg16_model import model
 
-from src.preprocessing.vgg16_preprocessing import(
+from src.preprocessing.vgg16_clean_preprocessing import(
     X_train,X_val,X_test,
     y_train,y_val,y_test
 )
@@ -14,8 +14,8 @@ BATCH_SIZE = 16
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-MODEL_PATH = PROJECT_ROOT/"saved_models"/"vgg16_best.keras"
-HISTORY_PATH = PROJECT_ROOT/"results"/"vgg16_training_history.csv"
+MODEL_PATH = PROJECT_ROOT/"saved_models"/"vgg16_clean_best.keras"
+HISTORY_PATH = PROJECT_ROOT/"results"/"vgg16_clean_training_history.csv"
 MODEL_PATH.parent.mkdir(parents=True,exist_ok=True)
 HISTORY_PATH.parent.mkdir(parents=True,exist_ok=True)
 
